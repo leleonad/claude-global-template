@@ -13,6 +13,7 @@ A global rules layer for Claude Code: one repo that gives every session, on your
 | skills `git-workflow`, `token-discipline`, `vault`, `promote-lesson`, `new-project` | Load-on-demand procedures | yes | yes |
 | skills `multi-session`, `handover`; `scripts/session_brief.sh` | Parallel local sessions, fallback agents, a start-of-session brief | yes | no |
 | agents `scout`, `log-reader` | Cheap Haiku helpers for searches and long logs | yes | yes |
+| `.github/workflows/` | Daily template sync into your copy; size-cap check on PRs | GitHub | GitHub |
 
 ## 1. Make your copy
 1. On GitHub: **Use this template > Create a new repository**, name it `claude-global`.
@@ -70,7 +71,14 @@ integration, first open `- [ ]` tickets, latest gotchas. A project's `.claude/se
 ```
 
 ## Daily use
-- Change a rule or skill: edit it, add one line to `CHANGELOG.md`, commit, push. Other devices pull.
-- Get template updates: `git remote add upstream https://github.com/<template-owner>/claude-global-template.git`
-  once, then `git pull upstream main`. Your `profile.md` rarely conflicts because the template only ships placeholders.
+- Change your profile: edit `profile.md` in your copy, add one line to `CHANGELOG.md`, commit, push. Other devices pull.
+- Change a shared rule or skill: change it in the template (a PR there if you can push to it), not in your copy.
+  Your copy changes only `profile.md` and files of its own, so template updates never conflict.
+- Template updates arrive by themselves: `.github/workflows/sync-template.yml` merges the template's `main` into your
+  copy every day (Actions tab > Sync template > Run workflow to do it now). Turn it on once: repo **Settings > Actions >
+  General > Workflow permissions > Read and write**. It stops with a failed run (GitHub emails you) if a merge conflicts,
+  or if the update changes a workflow file; then run `git pull https://github.com/leleonad/claude-global-template main`
+  once yourself, or ask Claude to. Merge your own PRs with a merge commit, not squash, so later syncs stay clean.
+- Size cap: `scripts/check_size.sh` fails when the always-loaded files pass 6,000 bytes or a skill passes 5,000
+  (runs on every PR). New rules come through skill `promote-lesson`, which removes a weaker line to stay under it.
 - Never commit `settings.json`, `projects/`, `sessions/` or credentials; `.gitignore` is an allowlist.

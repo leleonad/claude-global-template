@@ -11,4 +11,7 @@
 - When the user states a hard product rule ("must never rotate"), save it to project memory that same turn.
 - Before installing to or measuring a connected device (e.g. a phone over adb: `adb devices -l`, check the model),
   confirm which device it is: another one may be plugged in.
-- Edits to these global files (repo `claude-global`): one line in its CHANGELOG.md, then commit.
+- Edits to these global files: `profile.md` only in your copy. Every other file in the template named in `profile.md`
+  when you can push there (your copy pulls it automatically), else in your copy. One CHANGELOG.md line, then commit.
+- Lessons: when the user corrects a mistake, or a fix took 2+ tries, save a one-line `lesson:` to project memory.
+  Seen before (this or another project): run skill `promote-lesson` to turn it into a rule.
