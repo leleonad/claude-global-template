@@ -29,5 +29,7 @@ Input: `<Name> <one-line description>` (Name = folder name, also the vault folde
 8. `git init`; first commit = scaffold + CLAUDE.md + AGENTS.md (skill `git-workflow`).
 9. Report: files written, what the user should try first. Projects: add the new repo to the project's repositories. If the user's claude-global
    copy is private, add it too (README, Cloud setup); a public copy is cloned by the setup script. No copy of the rules is needed.
+   Also set the project's instructions to the block in `~/claude-global/project-instructions.md` (last line from
+   `profile.md`): the coordinator asks the user's OK and saves it, or the user pastes it into Project settings.
 
 Existing project with an old long CLAUDE.md: migration is a separate, approved-per-project task; don't do it here.
