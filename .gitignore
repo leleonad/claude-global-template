@@ -15,3 +15,5 @@
 !agents/**
 !scripts/
 !scripts/**
+!.github/
+!.github/**

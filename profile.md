@@ -21,3 +21,4 @@ Everything personal lives here. Replace each `<...>` and delete lines that don't
   If `none`, skills `vault` and `promote-lesson` use project memory and global skills only.
 - Device for native builds the cloud can't run: <e.g. my Windows PC | none>.
 - Global repo: `<your-github-user>/claude-global` (the copy of this template you install from).
+- Template: `leleonad/claude-global-template` (where shared files change; your copy syncs from it daily).

@@ -1,0 +1,36 @@
+# Merges the template's main into your copy every day, so shared fixes arrive without any manual step.
+# Your copy changes only profile.md and its own files, so this merge is clean. See README, Daily use.
+name: Sync template
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: github.repository != 'leleonad/claude-global-template'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Merge template main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q https://github.com/leleonad/claude-global-template.git main
+          if git merge-base --is-ancestor FETCH_HEAD HEAD; then echo "Already up to date."; exit 0; fi
+          msg="Sync template $(git rev-parse --short FETCH_HEAD)"
+          if git merge-base HEAD FETCH_HEAD >/dev/null; then
+            git merge --no-edit -m "$msg" FETCH_HEAD
+          else
+            # First sync of a copy made with "Use this template" (no shared history): take the template's version of
+            # shared files, keep your own profile.md. Later syncs are ordinary merges.
+            git merge --allow-unrelated-histories --no-commit -X theirs FETCH_HEAD || true
+            git checkout HEAD -- profile.md
+            git diff --name-only --diff-filter=U | grep -q . && { echo "::error::merge conflict"; exit 1; }
+            git commit --no-edit -m "$msg"
+          fi
+          bash scripts/check_size.sh || echo "::warning::rules are over the size cap"
+          git push origin HEAD

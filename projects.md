@@ -11,7 +11,10 @@ project memory and thread titles. Follow it; these rules only add what it lacks.
   - Threads: fewer, bigger calls (batch independent tool calls, chain shell steps, no polling loops). Keep big output
     out of the thread: `tail`/`grep` logs, `log-reader` for long ones. Screenshots only when text can't show it
     (prefer a UI or text dump), because each image is re-read on every later call.
-- Models: Sonnet for routine coding; Opus for design, architecture, hard bugs; Haiku for lookups and long logs (`log-reader`).
+- Models: Sonnet for routine coding; Opus for design, architecture, hard bugs; Haiku for lookups and long logs.
+  A thread can't switch its own model (only the user can), so hand checks, lookups, verification and log reading to a
+  subagent with a small model (`scout`/`log-reader` = Haiku, else Agent `model: sonnet`). For a thread that is only a
+  check, the coordinator tells the user it can run on Sonnet.
 - Memory: project memory holds this project's facts, rules, gotchas and decisions. The vault (if `profile.md` names
   one) holds only cross-project lessons (skill `vault`).
 - Unit done = CHANGELOG entry with a 2-line real-use check for the user. Risky units (shared core, money or other
