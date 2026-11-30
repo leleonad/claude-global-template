@@ -13,6 +13,7 @@ A global rules layer for Claude Code: one repo that gives every session, on your
 | skills `git-workflow`, `token-discipline`, `vault`, `promote-lesson`, `new-project` | Load-on-demand procedures | yes | yes |
 | skills `multi-session`, `handover`; `scripts/session_brief.sh` | Parallel local sessions, fallback agents, a start-of-session brief | yes | no |
 | agents `scout`, `log-reader` | Cheap Haiku helpers for searches and long logs | yes | yes |
+| `project-instructions.md` | Coordinator rules to paste into each Claude Project's instructions (the project chat doesn't load this repo) | no | yes |
 | `.github/workflows/` | Daily template sync into your copy; size-cap check on PRs | GitHub | GitHub |
 
 ## 1. Make your copy
