@@ -1,0 +1,17 @@
+# Only the global layer is tracked. Never add settings.json, projects/, sessions/, credentials.
+*
+!.gitignore
+!.gitattributes
+!CLAUDE.md
+!CHANGELOG.md
+!README.md
+!LICENSE
+!profile.md
+!core.md
+!projects.md
+!skills/
+!skills/**
+!agents/
+!agents/**
+!scripts/
+!scripts/**
